@@ -5,45 +5,48 @@ import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.support.ui.ExpectedConditions;
 import org.openqa.selenium.support.ui.WebDriverWait;
-
 import java.time.Duration;
 
-
 public class BasePage {
-
-    protected static WebDriver driver;
+    protected WebDriver driver;
     protected WebDriverWait wait;
 
-    public BasePage(WebDriver driver){
+    public BasePage(WebDriver driver) {
         this.driver = driver;
-        this.wait = new WebDriverWait(driver , Duration.ofSeconds(10));
+        this.wait = new WebDriverWait(driver, Duration.ofSeconds(10));
     }
 
-    public WebElement waitForElementVisible(By locator){
+    public WebElement waitForElementVisible(By locator) {
         return wait.until(ExpectedConditions.visibilityOfElementLocated(locator));
     }
 
-    public void click(By locator){
-        WebElement element = waitForElementVisible(locator);
-        element.click();
+    public void click(By locator) {
+        wait.until(ExpectedConditions.elementToBeClickable(locator)).click();
     }
 
-    protected void sendText(By locator,String text){
+    public void sendText(By locator, String text) {
         WebElement element = waitForElementVisible(locator);
         element.clear();
         element.sendKeys(text);
     }
 
-    public String getText(By locator){
-        WebElement element = waitForElementVisible(locator);
-        return element.getText();
+    public String getText(By locator) {
+        return waitForElementVisible(locator).getText();
     }
 
-    public boolean clickable(By locator){
-        WebElement element = waitForElementVisible(locator);
-        return element.isEnabled();
+    public boolean clickable(By locator) {
+        return wait.until(ExpectedConditions.elementToBeClickable(locator)).isEnabled();
     }
 
+    public boolean isDisplayed(By locator) {
+        try {
+            return waitForElementVisible(locator).isDisplayed();
+        } catch (RuntimeException exception) {
+            return false;
+        }
+    }
 
-
+    public void waitForUrlContains(String value) {
+        wait.until(ExpectedConditions.urlContains(value));
+    }
 }
