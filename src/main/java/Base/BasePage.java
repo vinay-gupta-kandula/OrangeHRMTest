@@ -49,4 +49,7 @@ public class BasePage {
     public void waitForUrlContains(String value) {
         wait.until(ExpectedConditions.urlContains(value));
     }
+    public boolean verifyCurrentUrl(String expectedUrl) {
+        return driver.getCurrentUrl().contains(expectedUrl);
+    }
 }

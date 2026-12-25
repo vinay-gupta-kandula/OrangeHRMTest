@@ -1,5 +1,6 @@
 package Base;
 
+import Pages.LoginPage;
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.chrome.ChromeDriver;
 import org.testng.annotations.AfterMethod;
@@ -21,5 +22,11 @@ public class BaseTest {
         if(driver!=null){
             driver.quit();
         }
+    }
+
+
+    protected void loginAsAdmin(){
+        LoginPage loginPage = new LoginPage(driver);
+        loginPage.login("Admin" , "admin123");
     }
 }
