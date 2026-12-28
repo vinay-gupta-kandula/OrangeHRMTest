@@ -20,4 +20,27 @@ public class MyInfoTest extends BaseTest {
 
         Assert.assertTrue(myInfo.verifyCurrentUrl("viewPersonalDetails"));
     }
+
+    @Test
+    public void verifyPersonalDetailsTab(){
+        loginAsAdmin();
+        MyInfoPage myInfoPage = new MyInfoPage(driver);
+
+        myInfoPage.clickMyInfo();
+
+        boolean personalTabVisible = myInfoPage.verifyPersonalTab();
+        Assert.assertTrue(personalTabVisible);
+    }
+
+    @Test
+    public void verifyFirstNameIsRequired(){
+        loginAsAdmin();
+        MyInfoPage myInfoPage = new MyInfoPage(driver);
+        myInfoPage.clickMyInfo();
+
+        myInfoPage.clearFirstName();
+        Assert.assertTrue(myInfoPage.verifyFirstNameRequiredError());
+    }
+
+
 }
