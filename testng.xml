@@ -4,6 +4,7 @@
     <test verbose="2" preserve-order="true" name="OrangeHRM Login Tests">
         <classes>
             <class name="Tests.LoginTest"/>
+            <class name="Tests.PerformanceTest"/>
         </classes>
     </test>
 </suite>
